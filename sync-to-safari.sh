@@ -39,4 +39,8 @@ rsync -a --delete \
   --exclude='*' \
   "$SRC/" "$DEST/"
 
-echo "✅ 同步完成。下一步：Xcode 里 ⌘B 重新构建。"
+# Safari 上架名称：主干三平台共用原名，这里在同步后统一改为 Safari 版（去掉「视频」）
+find "$DEST" -type f \( -name '*.json' -o -name '*.html' -o -name '*.js' \) \
+  -exec sed -i '' 's/糍粑记忆卡 + 视频字幕OCR/糍粑记忆卡 + 字幕OCR/g' {} +
+
+echo "✅ 同步完成（已应用 Safari 名称）。下一步：Xcode 里 ⌘B 重新构建。"
